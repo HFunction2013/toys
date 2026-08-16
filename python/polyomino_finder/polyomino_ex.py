@@ -425,13 +425,4 @@ if __name__ == "__main__":
     # Required for macOS compatibility
     mp.set_start_method('spawn', force=True)
     
-    # Clear any old incorrect cache files
-    import glob
-    cache_files = glob.glob("./polyomino_cache/*.pkl")
-    if cache_files:
-        print("Clearing old cache files due to algorithm fix...")
-        for f in cache_files:
-            os.remove(f)
-        print("Cache cleared!")
-    
     main()
