@@ -1,15 +1,27 @@
-name: Build Windows Critical API Test
+name: Ring3BSOD
+
+# Ring3BSOD was imported from its own repository; this workflow keeps its MSVC build running
+# but only when the project itself changes, so unrelated pushes do not trigger it.
 
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'c/Ring3BSOD/**'
+      - '.github/workflows/ring3bsod.yml'
   pull_request:
-    branches: [ main ]
+    paths:
+      - 'c/Ring3BSOD/**'
+      - '.github/workflows/ring3bsod.yml'
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: c/Ring3BSOD
 
     steps:
       - name: Checkout
@@ -29,7 +41,7 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: compiled-exes
+          name: ring3bsod-exes
           path: |
-            SetSelfAsCriticalProcess.exe
-            NtRaiseHardError.exe
+            c/Ring3BSOD/SetSelfAsCriticalProcess.exe
+            c/Ring3BSOD/NtRaiseHardError.exe
