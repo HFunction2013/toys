@@ -1,0 +1,47 @@
+name: Ring3BSOD
+
+# Ring3BSOD was imported from its own repository; this workflow keeps its MSVC build running
+# but only when the project itself changes, so unrelated pushes do not trigger it.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'c/Ring3BSOD/**'
+      - '.github/workflows/ring3bsod.yml'
+  pull_request:
+    paths:
+      - 'c/Ring3BSOD/**'
+      - '.github/workflows/ring3bsod.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: c/Ring3BSOD
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC Developer CMD
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile
+        run: |
+          cl /nologo /W4 /MT SetSelfAsCriticalProcess.c advapi32.lib /Fe:SetSelfAsCriticalProcess.exe
+          cl /nologo /W4 /MT NtRaiseHardError.c /Fe:NtRaiseHardError.exe
+        shell: cmd
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ring3bsod-exes
+          path: |
+            c/Ring3BSOD/SetSelfAsCriticalProcess.exe
+            c/Ring3BSOD/NtRaiseHardError.exe
