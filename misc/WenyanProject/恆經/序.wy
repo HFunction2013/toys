@@ -1,0 +1,32 @@
+吾嘗觀「「腳本秘術」」之書。
+吾有一術。名之曰「禍端」。欲行是術。必先得二言。曰「名」。曰「因」。乃行是術曰。
+  嗚呼。「名」之禍。曰「因」。
+是謂「禍端」之術也。
+爪哇國有腳本
+var constant = name => value => {
+  if (typeof value === 'object' && value !== null) {
+    value = Object.freeze(value);
+  }
+  Object.defineProperty(globalThis, name, {
+    get() {
+      return value;
+    },
+    set() {
+      禍端('恆\u6578')('即是恆\u6578，\u8c48容改\u4e4b\u3002');
+    },
+    configurable: false,
+    enumerable: true
+  });
+
+  return value;
+};
+其文如是矣。
+
+今有一術。名之曰「恆數」。
+欲行是術。必先得一言。曰「甲」。一物。曰「乙」。
+乃行是術曰。
+  施「constant」。於「甲」。於「乙」。名之曰「値」。乃得「値」。
+是謂「恆數」之術也。
+
+或云「「恆定「甲」為「乙」也。」」。
+蓋謂「「施「恆數」。於「甲」於「乙」。噫。」」。
