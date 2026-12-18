@@ -25,6 +25,7 @@ repository each folder was imported from.
 | [`cpp/crazy_fork`](cpp/crazy_fork) | C++ | Single-file crossroads game | [crazy_fork](https://github.com/HFunction2013/crazy_fork) |
 | [`cpp/USB-Tools`](cpp/USB-Tools) | C++ | Small USB utilities | [USB-Tools](https://github.com/HFunction2013/USB-Tools) |
 | [`cpp/SparseFileCreator`](cpp/SparseFileCreator) | C++ | Create 16 TB / 16 PB sparse files on Windows | [SparseFileCreator](https://github.com/HFunction2013/SparseFileCreator) |
+| [`cpp/HZFYVM`](cpp/HZFYVM) | C++ | Single-header stack VM with a hand-assembled bytecode stream | [HZFYVM](https://github.com/HFunction2013/HZFYVM) |
 | [`c/terminal_video_player`](c/terminal_video_player) | C | Play a video as ASCII art in the terminal (FFmpeg) | [terminal_video_player](https://github.com/HFunction2013/terminal_video_player) |
 | [`c/Ring3BSOD`](c/Ring3BSOD) | C | Two user-mode programs that trigger a bugcheck | [Ring3BSOD](https://github.com/HFunction2013/Ring3BSOD) |
 | [`java/ImagePixelator`](java/ImagePixelator) | Java | Pixelate images at nine resolution levels | [ImagePixelator](https://github.com/HFunction2013/ImagePixelator) |
