@@ -30,6 +30,7 @@ repository each folder was imported from.
 | [`java/ImagePixelator`](java/ImagePixelator) | Java | Pixelate images at nine resolution levels | [ImagePixelator](https://github.com/HFunction2013/ImagePixelator) |
 | [`web/chroma_drop`](web/chroma_drop) | HTML/JS | Single-file browser falling-colour game | [chroma_drop](https://github.com/HFunction2013/chroma_drop) |
 | [`web/circuitJS-16bit-calculator`](web/circuitJS-16bit-calculator) | CircuitJS | 4-bit signed hex calculator as a circuit | [circuitJS-16bit-calculator](https://github.com/HFunction2013/circuitJS-16bit-calculator) |
+| [`web/circuitJS-single`](web/circuitJS-single) | HTML/JS | CircuitJS1 bundled into one offline HTML file (GPL) | [circuitJS-single](https://github.com/HFunction2013/circuitJS-single) |
 | [`notes/OI-Algorithms`](notes/OI-Algorithms) | Markdown | Competitive-programming algorithm notes | [OI-Algorithms](https://github.com/HFunction2013/OI-Algorithms) |
 | [`misc/WenyanProject`](misc/WenyanProject) | Wenyan | Programs written in Classical Chinese | [WenyanProject](https://github.com/HFunction2013/WenyanProject) |
 | [`misc/Fractal`](misc/Fractal) | Apophysis | Fractal-flame parameter files | [Fractal](https://github.com/HFunction2013/Fractal) |
@@ -52,4 +53,7 @@ file it originally shipped with.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE), with one exception:
+
+`web/circuitJS-single` redistributes CircuitJS1 and is **GPL v3** under its own
+`LICENSE`. The repository-level MIT license does not extend to that folder.
