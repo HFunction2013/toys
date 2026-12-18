@@ -10,13 +10,11 @@ build step, no network. Open the file in a browser and simulate.
 assets inlined — so it works from a `file://` URL or from a USB stick on a machine with no
 internet access.
 
-It is **not in the current tree**: it was committed and later moved to a release. You can get it
-from either place:
-
-- `legacy-assets` release of this repository — the prebuilt file that shipped with the old
-  `circuitJS-single` releases.
-- git history — `git log --diff-filter=D -- web/circuitJS-single` then
-  `git show <commit>^:web/circuitJS-single/circuitJS-single-offline.html`.
+It is **not in this repository's history** — the file was committed once in the very first
+commit, removed again a few commits later, and that blob has since been filtered out of history so
+a plain `git clone` stays small. Get it from the **`legacy-assets` release** of this repository,
+which holds the exact bytes that shipped with the old `circuitJS-single` release
+(`release-v1.0.0`, sha256 `d557f85ad6c515c6726a58e9ec5c15e2b79c4c3f2d9d17b6c7f374f8c9091b28`).
 
 ## Usage
 
