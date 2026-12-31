@@ -1,0 +1,38 @@
+name: Windows CMake Release
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MinGW
+        run: |
+          choco install mingw -y
+          echo "C:\tools\mingw64\bin" >> $env:GITHUB_PATH
+
+      - name: Configure
+        run: cmake -B build -G "MinGW Makefiles"
+
+      - name: Build
+        run: cmake --build build -j
+
+      - name: Package
+        run: |
+          mkdir dist
+          copy build\bfc.exe dist\bfc-${{ github.ref_name }}.exe
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/bfc-${{ github.ref_name }}.exe

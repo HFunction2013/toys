@@ -1,0 +1,2 @@
+#define IDR_STUB 101
+IDR_STUB RCDATA "stub.exe"
