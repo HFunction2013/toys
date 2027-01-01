@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>创建题目</title>
+</head>
+<body>
+<h1>创建题目</h1>
+<form method="POST" enctype="multipart/form-data">
+    标题：<input type="text" name="title" required><br><br>
+    题目描述：<br>
+    <textarea name="content" rows="8" cols="80" required></textarea><br><br>
+
+    <h3>测试点（可动态添加）</h3>
+    <div id="testcase-container">
+        <div class="testcase-row">
+            输入文件：<input type="file" name="test_input[]" required>
+            输出文件：<input type="file" name="test_output[]" required>
+            <br><br>
+        </div>
+    </div>
+
+    <button type="button" onclick="addTestCase()">+ 添加一组测试点</button><br><br>
+    <button type="submit">创建题目</button>
+</form>
+
+<script>
+// 动态添加测试点行
+function addTestCase() {
+    const container = document.getElementById('testcase-container');
+    const div = document.createElement('div');
+    div.className = 'testcase-row';
+    div.innerHTML = `
+        输入文件：<input type="file" name="test_input[]">
+        输出文件：<input type="file" name="test_output[]">
+        <br><br>
+    `;
+    container.appendChild(div);
+}
+</script>
+</body>
+</html>

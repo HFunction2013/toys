@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>排名</title>
+</head>
+<body>
+<h1>排名（按AC题数）</h1>
+<table border="1">
+    <tr>
+        <th>用户名</th>
+        <th>AC 题目数</th>
+        <th>总提交数</th>
+    </tr>
+    {% for item in rank %}
+    <tr>
+        <td>{{ item.username }}</td>
+        <td>{{ item.ac_count }}</td>
+        <td>{{ item.total_sub }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+<a href="/problems">返回题库</a>
+</body>
+</html>

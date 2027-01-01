@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ username }}&nbsp;的运势</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: #fff;
+            padding: 2rem;
+            text-align: center;
+        }
+        .flash-msg {
+            color: #dc3545;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .uncheck-container {
+            margin-top: 3rem;
+        }
+        .uncheck-title {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 2rem;
+        }
+        .checkin-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .checkin-btn:hover {
+            background: #fb8c00;
+        }
+
+        .luck-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+        .luck-icon {
+            font-size: 8rem;
+            margin: 1rem 0;
+        }
+        .luck-desc {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        .item {
+            padding: 1rem;
+            text-align: left;
+        }
+        .good .title {
+            color: #dc3545;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .good .desc {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        .bad .title {
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .bad .desc {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        .checkin-info {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        .nav {
+            margin-top: 2rem;
+        }
+        .nav a {
+            margin: 0 1rem;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+    </style>
+
+    {% if checked and luck %}
+    <style>
+        .luck-icon {
+            color: {% if "吉" in luck.name %}#dc3545
+                   {% elif "凶" in luck.name %}#000000
+                   {% elif luck.name == "中平" %}#28a745
+                   {% else %}{{ luck.color }}{% endif %};
+        }
+    </style>
+    {% endif %}
+</head>
+<body>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-msg">
+            {% for msg in messages %}{{ msg }}{% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+{% if not checked %}
+    <div class="uncheck-container">
+        <h1 class="uncheck-title">欢迎回来，{{ username }}！</h1>
+        <form method="POST">
+            <button class="checkin-btn" type="submit">打卡</button>
+        </form>
+    </div>
+{% else %}
+    <h1>{{ username }}&nbsp;的运势</h1>
+    {% if luck_desc %}
+        <p>{{ luck_desc }}</p>
+    {% endif %}
+
+    <div class="luck-icon">
+        {{ luck.name }}
+    </div>
+
+    <p class="checkin-info">你已经连续打卡 {{ continuous_days }} 天</p>
+
+    {% if luck.name != "大吉" and luck.name != "大凶" %}
+    <div class="grid">
+        {% for item in good %}
+        <div class="item good">
+            <div class="title">宜：{{ item.name }}</div>
+            <div class="desc">{{ item.desc }}</div>
+        </div>
+        {% endfor %}
+
+        {% for item in bad %}
+        <div class="item bad">
+            <div class="title">忌：{{ item.name }}</div>
+            <div class="desc">{{ item.desc }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endif %}
+
+<div class="nav">
+    <a href="/problems">题库</a>
+    <a href="/my_submissions">我的提交</a>
+    <a href="/rank">排名</a>
+    <a href="/logout">退出登录</a>
+</div>
+
+</body>
+</html>
