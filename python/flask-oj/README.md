@@ -19,16 +19,19 @@ fortune draw (宜 / 忌 items), problem creation with uploaded testcases, C++ ju
 | `judgecpp.py` | Compiles the submitted C++ with `g++`, runs it against one testcase with a 3 s timeout, returns `(verdict, message)` with verdict `AC` / `WA` / `CE` / `TLE` / `RE`; the verdict code is what gets stored |
 | `templates/` | Jinja2 pages (`problems`, `problem_detail`, `submit`, `rank`, `checkin`, `create_problem`, `admin`, `login`, `register`) |
 | `static/1678745.png` | Avatar image served at `/favicon.png` (the data is actually WebP, the name is only a convention) |
+| `requirements.txt` | Direct Python dependencies (`Flask`, `Flask-SQLAlchemy`) |
 
 ## Running
 
 ```bash
-pip install flask flask-sqlalchemy
+pip install -r requirements.txt
 g++ --version            # required by judgecpp.py
 flask --app flask_app run
 ```
 
-`flask_app.py` has no `app.run()` block, so start it through the `flask` CLI. On first start
+`requirements.txt` pins the two direct dependencies (`Flask`, `Flask-SQLAlchemy`; Werkzeug and
+SQLAlchemy come with them) to the 3.x lines the app was tested on. `flask_app.py` has no
+`app.run()` block, so start it through the `flask` CLI. On first start
 it creates its SQLite database (`oj.db`, in Flask's instance folder) and the `testcases/`
 folder, and adds the `check_in` table to older databases that lack it.
 
@@ -102,7 +105,7 @@ folder, and adds the `check_in` table to older databases that lack it.
   but is deprecated in favour of `db.session.get` / `db.session.execute(select(...))`.
 - **Broken favicon.** The route serves `static/favicon.png` but the shipped file is
   `static/1678745.png` (WebP), so `/favicon.png` returns 404.
-- **No dependency manifest or tests.** No `requirements.txt`, no pinned versions, no
-  automated tests; `templates/index.html` is empty and unused; pages have no pagination.
+- **No tests.** No automated tests; `templates/index.html` is empty and unused; pages have
+  no pagination.
 - **No cleanup on delete.** Deleting a problem leaves its `testcases/p_*` folder behind;
   deleting a user leaves their submissions behind.
