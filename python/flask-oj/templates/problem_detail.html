@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ p.title }}</title>
+
+    <!-- Markdown 样式 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.2.0/github-markdown-light.min.css">
+
+    <!-- marked.js：解析 Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@9.1.2/marked.min.js"></script>
+
+    <!-- KaTeX：渲染行内公式 $...$ -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .problem-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .markdown-body {
+            padding: 2rem;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .btn-submit {
+            display: block;
+            width: 150px;
+            height: 40px;
+            line-height: 40px;
+            background: #007bff;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="problem-title">{{ p.title }}</h1>
+        <div id="content" class="markdown-body"></div>
+        <a href="/submit/{{ p.id }}" class="btn-submit">提交代码</a>
+        <a href="/problems">返回题库</a>
+    </div>
+
+    <script>
+        // 1. 渲染 Markdown
+        document.getElementById('content').innerHTML = marked.parse({{ p.content|tojson|safe }});
+
+        // 2. 自动渲染行内公式 $...$
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: "$", right: "$", display: false },
+                    { left: "$$", right: "$$", display: true }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

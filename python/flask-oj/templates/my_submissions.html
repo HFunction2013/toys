@@ -1,0 +1,10 @@
+<h3>我的提交</h3>
+<a href=/problems>返回题库</a>
+<hr>
+{% for s in subs %}
+  <div>
+    题目ID：{{s.problem_id}} | 结果：{{s.result}} | 时间：{{s.create_time}}
+    <pre>{{s.code}}</pre>
+  </div>
+  <hr>
+{% endfor %}

@@ -1,0 +1,21 @@
+<h2>管理员面板</h2>
+<a href=/problems>返回首页</a>
+<hr>
+<h4>用户管理</h4>
+{% for u in users %}
+  <div>
+    {{u.id}}. {{u.username}} {% if u.is_admin %}【管理员】{% endif %}
+    {% if not u.is_admin %}
+    <a href=/admin/del_user/{{u.id}} onclick="return confirm('删用户？')">删除</a>
+    <a href=/admin/reset_pwd/{{u.id}}>重置密码为123456</a>
+    {% endif %}
+  </div>
+{% endfor %}
+<hr>
+<h4>题目管理</h4>
+{% for p in problems %}
+  <div>
+    {{p.id}}. {{p.title}}
+    <a href=/admin/del_problem/{{p.id}} onclick="return confirm('删题目？')">删除</a>
+  </div>
+{% endfor %}
