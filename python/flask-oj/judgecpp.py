@@ -1,9 +1,28 @@
 import subprocess
 import tempfile
 import os
-import sys
+
+# Canonical verdict codes. Submissions store the code itself, and the ranking
+# query counts exactly these values, so the two sides always agree.
+AC = "AC"
+WA = "WA"
+CE = "CE"
+TLE = "TLE"
+RE = "RE"
+
+# Message shown when a testcase passes; stored results use the code above.
+AC_MESSAGE = "AC 通过"
+
 
 def judge(stdin, expected, code):
+    """Compile and run `code` against one testcase.
+
+    Returns a (verdict, message) pair: `verdict` is one of the canonical codes
+    above (the value that goes into Submission.result), `message` is the
+    human-readable detail shown right after submitting.
+    """
+    cpp_name = None
+    exe_name = None
     try:
         with tempfile.NamedTemporaryFile(suffix='.cpp', delete=False) as cpp_file:
             cpp_file.write(code.encode())
@@ -19,8 +38,8 @@ def judge(stdin, expected, code):
         )
 
         if compile_result.returncode != 0:
-            err = compile_result.stderr.decode()
-            return f"编译错误 CE\n{err[:200]}"
+            err = compile_result.stderr.decode(errors='replace')
+            return CE, f"编译错误 CE\n{err[:200]}"
 
         run_result = subprocess.run(
             [exe_name],
@@ -30,19 +49,22 @@ def judge(stdin, expected, code):
             timeout=3
         )
 
-        os.unlink(cpp_name)
-        if os.path.exists(exe_name):
-            os.unlink(exe_name)
-
-        output = run_result.stdout.decode().strip()
+        output = run_result.stdout.decode(errors='replace').strip()
         expected = expected.strip()
 
         if output == expected:
-            return "AC 通过"
-        else:
-            return f"WA 错误\n你的输出：{output}\n标准答案：{expected}"
+            return AC, AC_MESSAGE
+        return WA, f"WA 错误\n你的输出：{output}\n标准答案：{expected}"
 
     except subprocess.TimeoutExpired:
-        return "TLE 超时"
+        return TLE, "TLE 超时"
     except Exception as e:
-        return f"系统错误：{str(e)}"
+        return RE, f"系统错误：{str(e)}"
+    finally:
+        # 无论 AC / CE / TLE 都要清掉临时文件，否则会在临时目录堆积
+        for path in (cpp_name, exe_name):
+            if path and os.path.exists(path):
+                try:
+                    os.unlink(path)
+                except OSError:
+                    pass

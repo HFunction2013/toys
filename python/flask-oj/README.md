@@ -16,7 +16,7 @@ fortune draw (宜 / 忌 items), problem creation with uploaded testcases, C++ ju
 | File | Role |
 |---|---|
 | `flask_app.py` | Routes, SQLAlchemy models (`User`, `Problem`, `Submission`, `CheckIn`), check-in / fortune logic, admin actions |
-| `judgecpp.py` | Compiles the submitted C++ with `g++`, runs it against each testcase with a 3 s timeout, returns `AC` / `WA` / `CE` / `TLE` |
+| `judgecpp.py` | Compiles the submitted C++ with `g++`, runs it against one testcase with a 3 s timeout, returns `(verdict, message)` with verdict `AC` / `WA` / `CE` / `TLE` / `RE`; the verdict code is what gets stored |
 | `templates/` | Jinja2 pages (`problems`, `problem_detail`, `submit`, `rank`, `checkin`, `create_problem`, `admin`, `login`, `register`) |
 | `static/1678745.png` | Avatar image served at `/favicon.png` (the data is actually WebP, the name is only a convention) |
 
@@ -83,26 +83,23 @@ folder, and adds the `check_in` table to older databases that lack it.
   memory for every submission.
 - **Credential handling.** No password policy, no login rate limit or lockout, no email
   verification; the default admin and reset passwords are fixed weak strings.
-- **Leaked temp files and processes.** On compile error and on timeout `judgecpp.py` returns
-  before unlinking the temporary `.cpp` / `.exe`, and the timed-out binary's children are
-  not killed; temp files pile up in the shared temp directory.
+- **Leaked child processes.** On timeout `judgecpp.py` kills only the direct child; any
+  grandchild the submission spawned keeps running.
 - **Deployment defaults.** Only the Flask development server is documented (no WSGI server,
   no HTTPS/secure cookie config, no logging, no error pages); the judge runs as whatever
   user started Flask. Intended to run on `127.0.0.1` only, behind your own proxy if at all.
 
 ### Functional bugs and missing pieces
 
-- **Ranking always shows 0 AC.** The query matches the result string `'AC 通过'` while
-  `submit()` stores `'AC'`, so the aggregate never counts.
 - **Check-in streak never grows.** `ci.last_checkin_date` is overwritten with today before
   it is compared with yesterday, so the comparison is always false and
   `continuous_days` resets to 1.
 - **Silent database upgrade failure.** `upgrade_database()` calls `db.inspect(db.engine)`
   (not provided by Flask-SQLAlchemy) inside a bare `try/except: pass`, so the legacy
   `check_in` table creation never runs and real errors are swallowed.
-- **SQLAlchemy 2.x incompatibility.** `case([(cond, 1)], else_=0)` uses the list form that
-  SQLAlchemy 2.0 removed (and the legacy `Model.query` API is used throughout); `/rank`
-  will raise once run against 2.x.
+- **Legacy `Model.query` API.** The app still uses the legacy Flask-SQLAlchemy query API
+  throughout (`User.query.get`, `Problem.query.get_or_404`, …); it works on SQLAlchemy 2.x
+  but is deprecated in favour of `db.session.get` / `db.session.execute(select(...))`.
 - **Broken favicon.** The route serves `static/favicon.png` but the shipped file is
   `static/1678745.png` (WebP), so `/favicon.png` returns 404.
 - **No dependency manifest or tests.** No `requirements.txt`, no pinned versions, no
