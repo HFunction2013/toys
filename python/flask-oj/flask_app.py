@@ -18,6 +18,9 @@ app.config['TESTCASE_FOLDER'] = 'testcases'
 os.makedirs(app.config['TESTCASE_FOLDER'], exist_ok=True)
 db = SQLAlchemy(app)
 
+# 判题结果里视作 AC 的取值：新版本存 'AC'，旧版本存的是 'AC 通过'
+AC_RESULTS = (judgecpp.AC, 'AC 通过')
+
 # ====================== 运势配置（完全按你的需求） ======================
 LUCK_LEVELS = [
     {"name": "大吉", "color": "#FF4500", "desc": "诸事皆宜"},
@@ -340,7 +343,8 @@ def submit(pid):
     if request.method == 'POST':
         code = request.form['code']
         testcases = json.loads(p.testcases)
-        final = 'AC'
+        final = judgecpp.AC
+        message = ''
 
         for case in testcases:
             try:
@@ -349,12 +353,14 @@ def submit(pid):
                 with open(case['out'], 'r', encoding='utf-8') as f:
                     outdata = f.read()
 
-                res = judgecpp.judge(indata, outdata, code)
-                if res != 'AC':
-                    final = res
+                verdict, detail = judgecpp.judge(indata, outdata, code)
+                if verdict != judgecpp.AC:
+                    final = verdict
+                    message = detail
                     break
             except Exception as e:
-                final = f'测试点异常: {str(e)}'
+                final = judgecpp.RE
+                message = f'测试点异常: {str(e)}'
                 break
 
         sub = Submission(
@@ -365,7 +371,7 @@ def submit(pid):
         )
         db.session.add(sub)
         db.session.commit()
-        return f"判题结果：{final}<br><a href='/my_submissions'>查看我的提交</a>"
+        return f"判题结果：{message or judgecpp.AC_MESSAGE}<br><a href='/my_submissions'>查看我的提交</a>"
 
     return render_template('submit.html', p=p)
 
@@ -387,7 +393,7 @@ def rank():
     ac_sub = db.session.query(
         Submission.user_id,
         Submission.problem_id,
-        func.max(case([(Submission.result == 'AC 通过', 1)], else_=0)).label('ac')
+        func.max(case((Submission.result.in_(AC_RESULTS), 1), else_=0)).label('ac')
     ).group_by(Submission.user_id, Submission.problem_id).subquery()
 
     # 每个用户总AC数（正确统计不重复的题目AC）
