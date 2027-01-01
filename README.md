@@ -22,7 +22,7 @@ repository each folder was imported from.
 | [`python/camping_master`](python/camping_master) | Python | Trees and Tents puzzle | [camping_master](https://github.com/HFunction2013/camping_master) |
 | [`python/polyomino_finder`](python/polyomino_finder) | Python | Enumerate polyominoes (async search, text/image output) | [polyomino_finder](https://github.com/HFunction2013/polyomino_finder) |
 | [`python/poly_coeff_from_values`](python/poly_coeff_from_values) | Python | Express polynomial coefficients as exact combinations of f(1)..f(n+1) | py-scripts |
-| [`python/flask-oj`](python/flask-oj) | Python (Flask) | Online-judge site with daily check-in fortune draw | — |
+| [`python/flask-oj`](python/flask-oj) | Python (Flask) | Online-judge site with daily check-in fortune draw — toy, do **not** expose publicly | — |
 | [`cpp/kbrec`](cpp/kbrec) | C++ | Windows keyboard recorder | [kbrec](https://github.com/HFunction2013/kbrec) |
 | [`cpp/crazy_fork`](cpp/crazy_fork) | C++ | Single-file crossroads game | [crazy_fork](https://github.com/HFunction2013/crazy_fork) |
 | [`cpp/USB-Tools`](cpp/USB-Tools) | C++ | Small USB utilities | [USB-Tools](https://github.com/HFunction2013/USB-Tools) |
